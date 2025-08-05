@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Optimizer</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .content-area {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Courier New', Courier, monospace;
+            line-height: 1.5;
+            tab-size: 4;
+            min-height: 200px;
+            resize: vertical;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">Resume Optimizer</h1>
+            <p class="text-gray-600">Upload your resume and job description to get AI-powered suggestions</p>
+        </header>
+
+        <div class="max-w-4xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Resume Section -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Resume</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Upload Resume (PDF, DOCX, or TXT)</label>
+                            <input type="file" name="resume" accept=".pdf,.docx,.txt" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Or Paste Resume Text</label>
+                            <textarea id="resumeText" rows="10" 
+                                    class="content-area w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                                    placeholder="Paste your resume text here..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job Description Section -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Job Description</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Upload Job Description (PDF, DOCX, or TXT)</label>
+                            <input type="file" name="job_description" accept=".pdf,.docx,.txt" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Or Paste Job Description</label>
+                            <textarea id="jobDescriptionText" rows="10" 
+                                    class="content-area w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                                    placeholder="Paste the job description here..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analysis Section -->
+            <div class="mt-6 bg-white rounded-lg shadow-md p-6">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">AI Model</label>
+                    <select name="model" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                        <option value="mistral">Mistral</option>
+                        <option value="llama2">Llama2</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="analyzeButton"
+                        class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    Analyze Resume
+                </button>
+
+                <div id="loading" class="hidden mt-6 text-center">
+                    <div class="inline-block animate-spin rounded-full h-8 w-8 border-4 border-indigo-600 border-t-transparent"></div>
+                    <p class="mt-2 text-gray-600">Analyzing your resume...</p>
+                </div>
+
+                <div id="error" class="hidden mt-6 p-4 bg-red-100 border border-red-400 text-red-700 rounded"></div>
+
+                <div id="suggestions" class="hidden mt-6 space-y-4">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Optimization Suggestions</h2>
+                    <div id="suggestionsContent" class="prose max-w-none"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Function to read file content
+        async function readFile(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => resolve(e.target.result);
+                reader.onerror = (e) => reject(e);
+                reader.readAsText(file);
+            });
+        }
+
+        // Handle file uploads
+        document.querySelector('input[name="resume"]').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                try {
+                    const text = await readFile(file);
+                    document.getElementById('resumeText').value = text;
+                } catch (error) {
+                    console.error('Error reading file:', error);
+                }
+            }
+        });
+
+        document.querySelector('input[name="job_description"]').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                try {
+                    const text = await readFile(file);
+                    document.getElementById('jobDescriptionText').value = text;
+                } catch (error) {
+                    console.error('Error reading file:', error);
+                }
+            }
+        });
+
+        // Handle form submission
+        document.getElementById('analyzeButton').addEventListener('click', async () => {
+            const formData = new FormData();
+            
+            // Get resume content
+            const resumeFile = document.querySelector('input[name="resume"]').files[0];
+            const resumeText = document.getElementById('resumeText').value;
+            
+            // Get job description content
+            const jobDescriptionFile = document.querySelector('input[name="job_description"]').files[0];
+            const jobDescriptionText = document.getElementById('jobDescriptionText').value;
+
+            // Validate input
+            if (!resumeFile && !resumeText) {
+                alert('Please provide a resume either by uploading a file or pasting the text.');
+                return;
+            }
+            if (!jobDescriptionFile && !jobDescriptionText) {
+                alert('Please provide a job description either by uploading a file or pasting the text.');
+                return;
+            }
+
+            // Add files or text to formData
+            if (resumeFile) {
+                formData.append('resume', resumeFile);
+            } else {
+                formData.append('resume_text', resumeText);
+            }
+
+            if (jobDescriptionFile) {
+                formData.append('job_description', jobDescriptionFile);
+            } else {
+                formData.append('job_description_text', jobDescriptionText);
+            }
+
+            formData.append('model', document.querySelector('select[name="model"]').value);
+
+            // Show loading state
+            document.getElementById('loading').classList.remove('hidden');
+            document.getElementById('error').classList.add('hidden');
+            document.getElementById('suggestions').classList.add('hidden');
+
+            try {
+                const response = await fetch('/analyze', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    document.getElementById('suggestionsContent').innerHTML = data.suggestions.replace(/\n/g, '<br>');
+                    document.getElementById('suggestions').classList.remove('hidden');
+                } else {
+                    document.getElementById('error').textContent = data.error;
+                    document.getElementById('error').classList.remove('hidden');
+                }
+            } catch (error) {
+                document.getElementById('error').textContent = 'An error occurred while processing your request.';
+                document.getElementById('error').classList.remove('hidden');
+            } finally {
+                document.getElementById('loading').classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html> 

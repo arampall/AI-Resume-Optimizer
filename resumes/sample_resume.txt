@@ -1,0 +1,47 @@
+JOHN DOE
+Software Engineer
+john.doe@email.com | (555) 123-4567 | linkedin.com/in/johndoe
+
+PROFESSIONAL SUMMARY
+Experienced software engineer with 4 years of expertise in full-stack development, specializing in Python and JavaScript. Proven track record of delivering scalable applications and leading technical initiatives.
+
+PROFESSIONAL EXPERIENCE
+
+Senior Software Engineer
+Tech Solutions Inc. | January 2021 - Present
+- Led development of microservices architecture using Python and FastAPI
+- Implemented CI/CD pipelines using Jenkins and Docker
+- Mentored 3 junior developers and conducted code reviews
+- Reduced system response time by 40% through optimization
+- Collaborated with cross-functional teams to deliver features
+
+Software Engineer
+Digital Innovations | June 2019 - December 2020
+- Developed and maintained RESTful APIs using Python and Django
+- Implemented automated testing using pytest
+- Worked with AWS services (EC2, S3, Lambda)
+- Participated in agile development processes
+- Contributed to open-source projects
+
+TECHNICAL SKILLS
+- Programming Languages: Python, JavaScript, Java
+- Frameworks: Django, React, FastAPI
+- Cloud Platforms: AWS (EC2, S3, Lambda)
+- Databases: PostgreSQL, MongoDB
+- Tools: Docker, Git, Jenkins
+- Methodologies: Agile, TDD, CI/CD
+
+EDUCATION
+Bachelor of Science in Computer Science
+University of Technology | 2015 - 2019
+- GPA: 3.8/4.0
+- Relevant Coursework: Data Structures, Algorithms, Software Engineering
+
+CERTIFICATIONS
+- AWS Certified Developer - Associate
+- Python Professional Certification
+
+PROJECTS
+- Developed an AI-powered recommendation system using Python and TensorFlow
+- Created an open-source library for API testing with 500+ GitHub stars
+- Built a real-time chat application using WebSocket and React 

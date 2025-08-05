@@ -1,0 +1,40 @@
+Senior Software Engineer
+
+About the Role:
+We are seeking an experienced Senior Software Engineer to join our dynamic team. The ideal candidate will be responsible for designing, developing, and maintaining high-performance, scalable applications while mentoring junior developers and contributing to architectural decisions.
+
+Key Responsibilities:
+- Design and develop robust, scalable software solutions
+- Lead technical discussions and architectural decisions
+- Mentor junior developers and conduct code reviews
+- Collaborate with cross-functional teams to define and implement new features
+- Write clean, maintainable, and well-documented code
+- Implement best practices for software development and testing
+- Troubleshoot and debug complex issues
+- Participate in agile development processes
+
+Required Skills:
+- 5+ years of experience in software development
+- Strong proficiency in Python, Java, or similar programming languages
+- Experience with cloud platforms (AWS, Azure, or GCP)
+- Knowledge of microservices architecture
+- Experience with containerization (Docker, Kubernetes)
+- Strong understanding of database design and optimization
+- Experience with CI/CD pipelines
+- Excellent problem-solving and analytical skills
+- Strong communication and leadership abilities
+
+Preferred Qualifications:
+- Experience with machine learning or AI projects
+- Knowledge of DevOps practices
+- Experience with system design and architecture
+- Contributions to open-source projects
+- Experience with agile methodologies
+- Bachelor's or Master's degree in Computer Science or related field
+
+What We Offer:
+- Competitive salary and benefits
+- Remote work options
+- Professional development opportunities
+- Collaborative and innovative work environment
+- Opportunity to work on cutting-edge technologies 
